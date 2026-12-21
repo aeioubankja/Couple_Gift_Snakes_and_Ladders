@@ -1328,8 +1328,8 @@ async function rollDice() {{
   state.totalTurns += 1;
 
   if (p.pos >= 100) {{
-    p.money += 50;
-    showSummary(p);
+    state.pendingFinishSummary = true; 
+    showCommandModal(p);
     return;
   }}
 
@@ -1342,7 +1342,7 @@ function showCommandModal(p) {{
   if (state.mode === "special") {{
     const list = CFG.special.rigged_commands[p.role] || [];
     cmdText = list[p.turns - 1] || "ฉลองคริสต์มาสด้วยกัน 1 อย่าง!";
-    metaText = `Special Mode • ${{p.role}} รอบที่ ${{p.turns}}`;
+    metaText = `${{p.name}}`;
   }} else {{
     let tierKey = "tier1";
     if (p.turns >= 5 && p.turns <= 8) tierKey = "tier2";
@@ -1370,6 +1370,16 @@ function resolveCommand(isDo) {{
   if (p.role === "Male") reward = isDo ? dist * 1 : 0;
   else reward = isDo ? dist * 2 : 0;
   p.money += reward;
+
+  if (state.pendingFinishSummary) {{
+    state.pendingFinishSummary = false;
+    p.money += 50;
+    document.getElementById("command-modal").style.display = "none";
+    updateHUD();
+    state.busy = false;
+    showSummary(p);
+    return;
+  }}
 
   document.getElementById("command-modal").style.display = "none";
   state.turn = state.turn === 0 ? 1 : 0;

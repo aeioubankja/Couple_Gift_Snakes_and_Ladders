@@ -494,12 +494,19 @@ html_code = f"""
   }}
 
   .board-footer-note {{
-    margin-top: 8px;
+    margin-top: 22px;
+    padding: 8px 18px;
+    display: inline-block;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.3;
     text-align: center;
-    font-size: 0.9rem;
     color: #fff3c4;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
-    opacity: 0.95;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     pointer-events: none;
     white-space: nowrap;
     overflow: hidden;

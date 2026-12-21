@@ -21,7 +21,8 @@ GAME_RULES = [
     "2. For Female: Do you dare to complete lovely activity for your couple",
     "3. Prize Payout: Female Score - Male Score",
     "4. Female Score: Number of spaces moved × 2 for do, × 0 for don't",
-    "5. Male Score: Number of spaces moved × 1 for do, × 0 for don't"
+    "5. Male Score: Number of spaces moved × 1 for do, × 0 for don't",
+    "6. Joint activity refusal by either player: -$50 prize. (Note for outside calculate)"
 ]
 
 # ชุดคำสั่ง Normal Mode แบ่งตาม 3 Tier (ไม่ซ้ำกันในแต่ละเกม)
@@ -93,14 +94,14 @@ SPECIAL_CONFIG = {
             "Male รอบ 5: ซิทอัพ 5 ครั้ง",
             "Male รอบ 6: ทายให้ถูกว่าอีกฝ่ายชอบสีอะไรที่สุด",
             "Male รอบ 7: ห้ามคราง 1 นาที (อีกฝ่ายจะแกล้งยังไงก็ได้)",
-            "Male รอบ 8: เปย์อีกฝ่าย $10",
-            "Male รอบ 9: เต้นโชว์ 30 วินาที",
-            "Male รอบ 10: กอดอีกฝ่ายเบาๆ 10 วินาที",
+            "Male รอบ 8: เปย์อีกฝ่ายเพิ่ม $10 หลังจบเกม",
+            "Male รอบ 9: กอดและสัมผัสอีกฝ่ายด้วยความรัก 1 นาที",
+            "Male รอบ 10: ไซร้ซอกคออีกฝ่าย 1 นาที",
             "Male รอบ 11: ถอดกางเกง+กางเกงใน",
-            "Male รอบ 12: ใช้มือนวดหน้าอก/หัวนม อีกฝ่าย 1 นาที",
-            "Male รอบ 13: เลียหัวนมอีกฝ่าย 1 นาที",
-            "Male รอบ 14: รับปากเปย์เพิ่ม $20 ถ้าคู่ของคุณยอมทำคำสั่งถัดไป",
-            "Male รอบ 15: Handjob ให้คู่ของคุณ 1 นาที'"
+            "Male รอบ 12: นวด/จุ๊บหัวนม อีกฝ่าย 2 นาที",
+            "Male รอบ 13: เล้าโลมให้อีกฝ่ายฟิน 3 นาที",
+            "Male รอบ 14: เปย์อีกฝ่ายเพิ่ม $20 หลังจบเกม ถ้าคู่ของคุณยอมทำคำสั่งถัดไป",
+            "Male รอบ 15: จ่ออวัยวะเพศชาย กับเพศหญิง สัมผัส สอดใส่เบาๆจนสุด ค้างไว้ 5 วินาที'"
         ],
         "Female": [
             "Female รอบ 1: ชมคู่ของคุณ 3 เรื่อง",
@@ -109,15 +110,15 @@ SPECIAL_CONFIG = {
             "Female รอบ 4: ถ่ายรูปคู่น่ารักๆ และส่งให้กัน",
             "Female รอบ 5: นวดต้นขาให้คู่ของคุณ 1 นาที",
             "Female รอบ 6: ทายให้ถูกว่าอีกฝ่ายชอบสัตว์ชนิดใดที่สุด",
-            "Female รอบ 7: ร้องเพลง 30 วินาที",
+            "Female รอบ 7: ร้องเพลง 1 นาที",
             "Female รอบ 8: หอมแก้มคู่ของคุณซ้ายทีขวาที",
             "Female รอบ 9: ถอดเสื้อ+เสื้อใน(ถ้ามี)",
-            "Female รอบ 10: จุ๊บคู่ของคุณเบาๆแบบ Puppy love",
+            "Female รอบ 10: จุ๊บคู่ของคุณเบาๆแบบ Puppy love 3 ครั้ง",
             "Female รอบ 11: จูบให้อีกฝ่ายเคลิ้ม 1 นาที",
             "Female รอบ 12: บอกรักอีกฝ่ายแบบหวานๆ",
-            "Female รอบ 13: ขึ้นคร่อมคู่ของคุณแบบไม่สอดใส่ 1 นาที",
-            "Female รอบ 14: พูดว่า ที่รัก ตอนนี้อยากมี Sex ด้วยสุดๆเลย",
-            "Female รอบ 15: Oral Sex ให้คู่ของคุณ 1 นาที"
+            "Female รอบ 13: ถอดพร้อมขึ้นคร่อมคู่ของคุณแบบอวัยวะเพศสัมผัสกันภายนอก ถูไถโดยไม่สอดใส่ 2 นาที",
+            "Female รอบ 14: ทำตัว Sexy อ่อยเต้มที่ พร้อมพูดว่า ที่รัก ตอนนี้อยากมี Sex ด้วยสุดๆเลย",
+            "Female รอบ 15: 69 กับคู่ของคุณ 3 นาที"
         ]
     }
 }
@@ -490,6 +491,19 @@ html_code = f"""
     border-radius: 18px;
     border: 2px solid rgba(255, 215, 0, 0.45);
     margin-bottom: 10px;
+  }}
+
+  .board-footer-note {{
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #fff3c4;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    opacity: 0.95;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }}
 
   .player-hud {{
@@ -892,6 +906,7 @@ html_code = f"""
     <div id="token-p1" class="token"></div>
     <div id="token-p2" class="token"></div>
   </div>
+  <div id="board-footer-note" class="board-footer-note">กิจกรรมที่ต้องทำร่วมกัน หากฝ่ายไหนปฏิเสธ: -$50 หลังจบเกม.</div>
 </div>
 
 <!-- 3. Modal คำสั่ง Zoom-in -->

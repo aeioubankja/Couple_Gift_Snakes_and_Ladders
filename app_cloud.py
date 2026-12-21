@@ -22,7 +22,8 @@ GAME_RULES = [
     "3. Prize Payout: Female Score - Male Score",
     "4. Female Score: Number of spaces moved × 2 for do, × 0 for don't",
     "5. Male Score: Number of spaces moved × 1 for do, × 0 for don't",
-    "6. Joint activity refusal by either player: -$100 prize. (Note for outside calculate)"
+    "6. Joint activity refusal by either player: -$100 prize. (Note for outside calculate),"
+    "7. First to reach the finish gets a $50 bonus. "
 ]
 
 # ชุดคำสั่ง Normal Mode แบ่งตาม 3 Tier (ไม่ซ้ำกันในแต่ละเกม)
@@ -913,7 +914,7 @@ html_code = f"""
     <div id="token-p1" class="token"></div>
     <div id="token-p2" class="token"></div>
   </div>
-  <div id="board-footer-note" class="board-footer-note">กิจกรรมที่ต้องทำร่วมกัน หากฝ่ายไหนปฏิเสธ: -$100 หลังจบเกม.</div>
+  <div id="board-footer-note" class="board-footer-note">กิจกรรมที่ต้องทำร่วมกัน หากฝ่ายไหนปฏิเสธ: -$100 หลังจบเกม, Bonus เข้าเส้นชัย $50</div>
 </div>
 
 <!-- 3. Modal คำสั่ง Zoom-in -->
